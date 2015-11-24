@@ -115,7 +115,7 @@ Here we explain how to run using the parallel ALPGEN using the Z+jets as an exam
     ilep           0  ! Use leptons in the final state (not neutrinos)
     izdecmode      1  ! Z decay mode (1: ee, 2: mumu, 3: tautau, 4: leptonlepton)
 
-In this step the number of events per iteration and the number of iterations (line 4) are empty because they would simply cause the grid1 file to be updated and do not contribute to weighted events written to disk. The number of events generated after warmup represent the actual number of weighted event to generate per ALPGEN thread and can be changed if more or less events are wanted. Only a subset of these are written to disk, i.e. 75% at Z+1jet, 2% at Z+4jets, because ALPGEN performs a pre-unweighting to avoid filling up disks with events that will be thrown away later.
+      In this step the number of events per iteration and the number of iterations (line 4) are empty because they would simply cause the grid1 file to be updated and do not contribute to weighted events written to disk. The number of events generated after warmup represent the actual number of weighted event to generate per ALPGEN thread and can be changed if more or less events are wanted. Only a subset of these are written to disk, i.e. 75% at Z+1jet, 2% at Z+4jets, because ALPGEN performs a pre-unweighting to avoid filling up disks with events that will be thrown away later.
 
 5. `mpirun -n 5 zjetgen90_mpi input.wgtevtgen`
 
