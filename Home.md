@@ -36,8 +36,10 @@ ALPGEN is a FORTRAN-based code that was written for single core desktop machines
 Here we explain how to run using the parallel ALPGEN using the Z+jets as an example.
 1. `cd zjetwork`
 2. Create a input configuration card named `input.integration`:
+
     0           ! imode (0=integration,1=weighted evt gen,2=unweighting)
     alpout      ! base file name
     0           ! 0=new integration, 1=use grid1, 2=use grid2
     njets   5   ! number of emitted partons
-2. `mpirun -n <number-of-threads> zjetgen90_mpi <input-card> <optional-temporary-file-path>`
+
+3. `mpirun -n <number-of-threads> zjetgen90_mpi <input-card> <optional-temporary-file-path>`
