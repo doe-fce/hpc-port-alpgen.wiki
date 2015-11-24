@@ -37,13 +37,14 @@ Here we explain how to run using the parallel ALPGEN using the Z+jets as an exam
 1. `cd zjetwork`
 2. Create a input configuration card named `input.integration` with the following content:
 
-```0                 ! imode (0=integration,1=weighted evt gen,2=unweighting)
- alpout            ! base file name
- 0                 ! 0=new integration, 1=use grid1, 2=use grid2
- 200000        10  ! Num events/iteration, Num warm-up iterations (for grid1)
- 2000000           ! Num events generated after warm-up (for grid2)
- *** The above 5 lines provide mandatory inputs for all processes
- *** (Comment lines are introduced by the three asteriscs)
+            0                 ! imode (0=integration,1=weighted evt gen,2=unweighting)
+            alpout            ! base file name
+            0                 ! 0=new integration, 1=use grid1, 2=use grid2
+            200000        10  ! Num events/iteration, Num warm-up iterations (for grid1)
+            2000000           ! Num events generated after warm-up (for grid2)
+            *** The above 5 lines provide mandatory inputs for all processes
+            *** (Comment lines are introduced by the three asteriscs)
+
 *** The lines below modify existing defaults for the hard process under study
 *** For a complete list of accessible parameters and their values,
 *** input "print 1" (to display on the screen) or "print 2" to write to file
@@ -70,7 +71,7 @@ iseed4     42244  ! second random seed for unweighting process
 mllmin      60.0  ! Minimum M_ll
 mllmax    2000.0  ! Maximum M_ll
 ilep           0  ! Use leptons in the final state (not neutrinos)
-izdecmode      1  ! Z decay mode (1: ee, 2: mumu, 3: tautau, 4: leptonlepton)```
+izdecmode      1  ! Z decay mode (1: ee, 2: mumu, 3: tautau, 4: leptonlepton)
 
 3. `zjetgen90_mpi input.integration`
 
