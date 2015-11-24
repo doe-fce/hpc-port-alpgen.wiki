@@ -128,6 +128,6 @@ Here we explain how to run using the parallel ALPGEN using the Z+jets as an exam
 
 7. `mpirun -n 5 zjetgen90_mpi input.unwgt`
 
-    This reads the weighted events and performs an unweighting of those events.
+    This reads the weighted events and performs an unweighting of those events. This will output `alpout.<thread-number>.unw and `alpout_unw.par`.
 
     WARNING: The number of threads run between step 5 and step 7 should be the same because ALPGEN thread number N reads the weighted output from `alpout.<N>.wgt` to produce the unweighted events.
