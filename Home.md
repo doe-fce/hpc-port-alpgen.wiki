@@ -80,42 +80,42 @@ Here we explain how to run using the parallel ALPGEN using the Z+jets as an exam
 
 4. Create a input configuration card named `input.wgtevtgen` with the following content:
 
-    1                 ! imode (0=integration,1=weighted evt gen,2=unweighting)
-    alpout            ! base file name
-    2                 ! 0=new integration, 1=use grid1, 2=use grid2
-    0              0  ! Num events/iteration, Num warm-up iterations (for grid1)
-    2000000           ! Num events generated after warm-up (for grid2)
-    *** The above 5 lines provide mandatory inputs for all processes
-    *** (Comment lines are introduced by the three asteriscs)
-    *** The lines below modify existing defaults for the hard process under study
-    *** For a complete list of accessible parameters and their values,
-    *** input "print 1" (to display on the screen) or "print 2" to write to file
-    njets          5  ! number of emitted partons
-    ebeam       6500  ! Beam energy GeV
-    ndns           9  ! PDF CTEQ6L1
-    ih2            1  ! LHC
-    iqopt          1  ! Qscale, 1 is generator default for all the processes
-    qfac           1  ! Qscale factor
-    ickkw          1  ! enable jet-parton matching, determine scale of alpha_s
-    ktfac          1  ! ckkw alphs scale
-    ptjmin      15.0  ! jet min pT
-    ptlmin       0.0  ! lepton min pt
-    metmin       0.0  ! missing et cut
-    etajmax      6.0  ! parton max eta
-    etalmax     10.0  ! lepton max eta
-    drjmin       0.7  ! min dR between jets
-    drlmin       0.0  ! min delta r between leptons
-    cluopt         1  ! kt scale option. 1:kt propto pt, 2:kt propto mt
-    iseed1     41455  ! first  random seed for weighting process
-    iseed2     41578  ! second random seed for weighting process
-    iseed3     41911  ! first  random seed for unweighting process
-    iseed4     42244  ! second random seed for unweighting process
-    mllmin      60.0  ! Minimum M_ll
-    mllmax    2000.0  ! Maximum M_ll
-    ilep           0  ! Use leptons in the final state (not neutrinos)
-    izdecmode      1  ! Z decay mode (1: ee, 2: mumu, 3: tautau, 4: leptonlepton)
+        1                 ! imode (0=integration,1=weighted evt gen,2=unweighting)
+        alpout            ! base file name
+        2                 ! 0=new integration, 1=use grid1, 2=use grid2
+        0              0  ! Num events/iteration, Num warm-up iterations (for grid1)
+        2000000           ! Num events generated after warm-up (for grid2)
+        *** The above 5 lines provide mandatory inputs for all processes
+        *** (Comment lines are introduced by the three asteriscs)
+        *** The lines below modify existing defaults for the hard process under study
+        *** For a complete list of accessible parameters and their values,
+        *** input "print 1" (to display on the screen) or "print 2" to write to file
+        njets          5  ! number of emitted partons
+        ebeam       6500  ! Beam energy GeV
+        ndns           9  ! PDF CTEQ6L1
+        ih2            1  ! LHC
+        iqopt          1  ! Qscale, 1 is generator default for all the processes
+        qfac           1  ! Qscale factor
+        ickkw          1  ! enable jet-parton matching, determine scale of alpha_s
+        ktfac          1  ! ckkw alphs scale
+        ptjmin      15.0  ! jet min pT
+        ptlmin       0.0  ! lepton min pt
+        metmin       0.0  ! missing et cut
+        etajmax      6.0  ! parton max eta
+        etalmax     10.0  ! lepton max eta
+        drjmin       0.7  ! min dR between jets
+        drlmin       0.0  ! min delta r between leptons
+        cluopt         1  ! kt scale option. 1:kt propto pt, 2:kt propto mt
+        iseed1     41455  ! first  random seed for weighting process
+        iseed2     41578  ! second random seed for weighting process
+        iseed3     41911  ! first  random seed for unweighting process
+        iseed4     42244  ! second random seed for unweighting process
+        mllmin      60.0  ! Minimum M_ll
+        mllmax    2000.0  ! Maximum M_ll
+        ilep           0  ! Use leptons in the final state (not neutrinos)
+        izdecmode      1  ! Z decay mode (1: ee, 2: mumu, 3: tautau, 4: leptonlepton)
 
-        In this step the number of events per iteration and the number of iterations (line 4) are empty because they would simply cause the grid1 file to be updated and do not contribute to weighted events written to disk. The number of events generated after warmup represent the actual number of weighted event to generate per ALPGEN thread and can be changed if more or less events are wanted. Only a subset of these are written to disk, i.e. 75% at Z+1jet, 2% at Z+4jets, because ALPGEN performs a pre-unweighting to avoid filling up disks with events that will be thrown away later.
+    In this step the number of events per iteration and the number of iterations (line 4) are empty because they would simply cause the grid1 file to be updated and do not contribute to weighted events written to disk. The number of events generated after warmup represent the actual number of weighted event to generate per ALPGEN thread and can be changed if more or less events are wanted. Only a subset of these are written to disk, i.e. 75% at Z+1jet, 2% at Z+4jets, because ALPGEN performs a pre-unweighting to avoid filling up disks with events that will be thrown away later.
 
 5. `mpirun -n 5 zjetgen90_mpi input.wgtevtgen`
 
