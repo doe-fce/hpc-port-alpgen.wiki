@@ -1,1 +1,5 @@
-ATest
+1. `git clone https://github.com/doe-fce/hpc-port-alpgen.git`
+2. `cd hpc-port-alpgen`
+3. Building ALPGEN: Traditionally, to build an ALPGEN executable, one changes to the process `work` directory and types `make gen` (for FORTRAN77 version) or `make gen90` (for FORTRAN90 version). This can still be done. In addition there is `make gen_mpi` or `make gen90_mpi` which create the parallel version of ALPGEN using [MPI](https://computing.llnl.gov/tutorials/mpi/). There is also `make gen_mpi_nomrstpdfs` and `make gen90_mpi_nomrstpdfs` which produces an ALPGEN version with [MPI](https://computing.llnl.gov/tutorials/mpi/) and without the MRST PDF sets allocated in memory. This reduces the size of the executable to allow for more threads to fit inside a smaller memory footprint. However, it removes the ability to use the MRST PDFs, but the CTEQ PDFs are still available.
+     
+     There are also the `makeall.py` and `cleanall.py` scripts included to build every process executable at the same time.
