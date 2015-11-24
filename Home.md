@@ -1,10 +1,9 @@
 This repository contains an edited version of the [ALPGEN v2.14](http://mlm.home.cern.ch/mlm/alpgen/) (written by Michelangelo L. Mangano, Mauro Moretti, Fulvio Piccinini, Roberto Pittau and Antonello Polosa).  This version has been optimized for running with parallel threads. Parallel execution was achieved using [MPI](https://computing.llnl.gov/tutorials/mpi/).
 
-
+Details of the optimizations applied can be found here: [arXiv:1511.07312](http://arxiv.org/abs/1511.07312).
 
 ## Motivation for Multi-threaded Operation
 
-Details of the optimizations applied can be found here: [arXiv:1511.07312](http://arxiv.org/abs/1511.07312).
 
 ALPGEN is a FORTRAN-based code that was written for single core desktop machines. It was a target for multi-threading because it is heavily used by LHC experiments for W/Z+jets and W/Z+qqbar+jets event simulations and high multiplicity samples such as W/Z+4-5jets are computationally intensive. By multi-threading ALPGEN, these samples could be run on large supercomputers, saving computing cycles on an already overloaded LHC Grid.
 
