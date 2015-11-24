@@ -123,8 +123,8 @@ Here we explain how to run using the parallel ALPGEN using the Z+jets as an exam
 
 6. Create a input configuration card named `input.unwgt` with the following content:
 
-    2                 ! imode (0=integration,1=weighted evt gen,2=unweighting)
-    alpout            ! base file name
+        2                 ! imode (0=integration,1=weighted evt gen,2=unweighting)
+        alpout            ! base file name
 
 7. `mpirun -n 5 zjetgen90_mpi input.unwgt`
 
