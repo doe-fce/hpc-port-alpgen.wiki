@@ -37,6 +37,7 @@ Here we explain how to run using the parallel ALPGEN using the Z+jets as an exam
 1. `cd zjetwork`
 2. Create a input configuration card named `input.integration` with the following content:
 
+```
     0                 ! imode (0=integration,1=weighted evt gen,2=unweighting)
     alpout            ! base file name
     0                 ! 0=new integration, 1=use grid1, 2=use grid2
@@ -71,7 +72,7 @@ Here we explain how to run using the parallel ALPGEN using the Z+jets as an exam
     mllmax    2000.0  ! Maximum M_ll
     ilep           0  ! Use leptons in the final state (not neutrinos)
     izdecmode      1  ! Z decay mode (1: ee, 2: mumu, 3: tautau, 4: leptonlepton)
-
+```
 3. `zjetgen90_mpi input.integration`
 
     The first step in ALPGEN creates the integration grid files: `alpout.grid1` and `alpout.grid2`. This step remains serial for Parallel ALPGEN because it only represents a small fraction of the run-time. Increasing the number of events specified in lines 4 and 5 of the input card causes more or less weighted events to be generated. More events drive greater precision in the integrated cross-section being calculated.
