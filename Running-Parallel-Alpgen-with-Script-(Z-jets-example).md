@@ -93,62 +93,40 @@ Here we explain how to run using the parallel ALPGEN using the Z+jets as an exam
 6. Create a script named 'alpgenCombo.sh' with the following content:
 
         #!/usr/bin/env bash
-        echo PBS_NP = $PBS_NP
-        NUM_NODES=$((PBS_NP/24))
+        EXE=$1
+        NUM_THREADS=$2
+        INPUT1=$3
+        INPUT2=$4
+        TMP_DIR=$5
+        
         echo NUM_NODES = $NUM_NODES
-        MPPWIDTH=$(($RANKS_PER_NODE*$NUM_NODES))
+        echo INPUT1 = $INPUT1
+        echo INPUT2 = $INPUT2
+        echo EXE = $EXE
+        echo TMP_DIR = $TMP_DIR
+        
+        echo "Input file used for weighted event generation"
+        cat $INPUT1
+        echo Generating weighted events: $SECONDS
+        mpirun -n $NUM_THREADS $EXE $INPUT1 $TMP_DIR
+        RETURN_CODE=$?
+        if [[ $RETURN_CODE != 0 ]]; then
+           echo "Event Generation Failed with exit code: " $RETURN_CODE
+           exit $RETURN_CODE
+        fi
+        
+        echo "Input file used for unweighting"
+        cat $INPUT2
+        echo Unweighting events: $SECONDS
+        mpirun -n $NUM_THREADS$EXE $INPUT2 $TMP_DIR
+        RETURN_CODE=$?
+        if [[ $RETURN_CODE != 0 ]]; then
+           echo "Unweighting Failed with exit code: " $RETURN_CODE
+           exit $RETURN_CODE
+        fi
+        
+        echo Unweighting complete, job complete: $SECONDS
 
-HYPERTHREADING=
-if [[ $RANKS_PER_NODE -gt 24 ]]
-then
-   HYPERTHREADING="-j 2"
-fi
+7. `chmod a+x alpgenCombo.sh`
 
-EXE_PATH=/global/project/projectdirs/m2015/balsam_production/exe
-
-echo EXE = $EXE
-echo INPUT1 = $INPUT1
-echo INPUT2 = $INPUT2
-echo RANKS_PER_NODE = $RANKS_PER_NODE
-echo MPPWIDTH = $MPPWIDTH
-echo HYPERTHREADING = $HYPERTHREADING
-AGGREGATE_EXE=$EXE_PATH/aggregate
-
-WORK_DIR=$SCRATCH/$PBS_JOBID
-mkdir $WORK_DIR
-cd $PBS_O_WORKDIR
-echo "Input file used for weighted event generation"
-cat $INPUT1
-echo "Generating weighted events" `date +%s`
-aprun $HYPERTHREADING -n $MPPWIDTH $EXE_PATH/$EXE $INPUT1 $WORK_DIR
-RETURN_CODE=$?
-if [[ $RETURN_CODE != 0 ]]; then
-   echo "Event Generation Failed with exit code: " $RETURN_CODE
-   exit $RETURN_CODE
-fi
-
-echo "Input file used for unweighting"
-cat $INPUT2
-echo "Unweighting events" `date +%s`
-aprun $HYPERTHREADING -n $MPPWIDTH $EXE_PATH/$EXE $INPUT2 $WORK_DIR
-RETURN_CODE=$?
-if [[ $RETURN_CODE != 0 ]]; then
-   echo "Unweighting Failed with exit code: " $RETURN_CODE
-   exit $RETURN_CODE
-fi
-
-echo "Aggregating results" `date +%s`
-aprun $HYPERTHREADING -n $MPPWIDTH $AGGREGATE_EXE $WORK_DIR "alpout.%08i.unw" $PBS_O_WORKDIR/alpout.unw
-RETURN_CODE=$?
-if [[ $RETURN_CODE != 0 ]]; then
-   echo "Aggregation Failed with exit code: " $RETURN_CODE
-   exit $RETURN_CODE
-fi
-mv $WORK_DIR/alpout.00000000_unw.par $PBS_O_WORKDIR/alpout_unw.par
-echo "Unweighting complete, job complete" `date +%s`
-
-7. `mpirun -n 5 zjetgen90_mpi input.unwgt`
-
-    This reads the weighted events and performs an unweighting of those events. This will output `alpout.<thread-number>.unw and `alpout_unw.par`.
-
-    WARNING: The number of threads run between step 5 and step 7 should be the same because ALPGEN thread number N reads the weighted output from `alpout.<N>.wgt` to produce the unweighted events.
+8. `./alpgenCombo.sh zjetgen90_mpi 5 input.wgtevtgen input.unwgt /tmp/alpgen_tmp_output`
