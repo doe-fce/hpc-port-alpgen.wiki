@@ -25,5 +25,5 @@ ALPGEN is a FORTRAN-based code that was written for single core desktop machines
 
 ## Parallel Alpgen Installation
 
-1 `git clone https://github.com/doe-fce/hpc-port-alpgen.git`
-2 `cd hpc-port-alpgen`
+1. `git clone https://github.com/doe-fce/hpc-port-alpgen.git`
+2. `cd hpc-port-alpgen`
